@@ -1,0 +1,62 @@
+# ── AWS credentials & config ──────────────────────────────────────────────────
+.aws/
+credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Collected AWS data (may contain account IDs, IPs, ARNs) ──────────────────
+aws_data.json
+
+# ── Generated output files (large, reproducible from aws_data.json) ──────────
+network_map.html
+network_map.md
+resource_map.html
+
+# ── vis.js local assets (large binaries, fetched via curl) ───────────────────
+vis-network.min.js
+vis-network.min.css
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env
+ENV/
+
+# ── Environment variable files ────────────────────────────────────────────────
+.env
+.env.*
+*.env
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor / IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Screenshots / local working files ────────────────────────────────────────
+nwmap*.png
+*.png
+*.jpg
+*.jpeg
