@@ -593,7 +593,7 @@ const options = {{
     barnesHut: {{ gravitationalConstant: -8000, springLength: 120, springConstant: 0.04, damping: 0.09 }},
     stabilization: {{ iterations: 300 }},
   }},
-  interaction: {{ hover: true, tooltipDelay: 200, navigationButtons: true, keyboard: true }},
+  interaction: {{ hover: true, tooltipDelay: 200, navigationButtons: true, keyboard: false }},
   edges: {{
     smooth: {{ type: 'curvedCW', roundness: 0.1 }},
     font: {{ color: '#aaaaaa', size: 10, strokeWidth: 3, strokeColor: '#111827', background: 'none' }},
@@ -737,6 +737,10 @@ function nodeUpdate(n, opacity) {{
 }}
 
 // ── Search ───────────────────────────────────────────────────────────────────
+// Prevent vis.js keyboard shortcuts (-, +, arrows) firing while typing in search
+document.getElementById('search').addEventListener('keydown', e => e.stopPropagation());
+document.getElementById('search').addEventListener('keyup',   e => e.stopPropagation());
+
 document.getElementById('search').addEventListener('input', function() {{
   const q = this.value.toLowerCase().trim();
   dataset.nodes.update(nodesData.map(n => {{
